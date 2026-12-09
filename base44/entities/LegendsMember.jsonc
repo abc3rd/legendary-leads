@@ -52,7 +52,7 @@
     "read": {
       "$or": [
         {
-          "email": "{{user.email}}"
+          "data.email": "{{user.email}}"
         },
         {
           "user_condition": {
