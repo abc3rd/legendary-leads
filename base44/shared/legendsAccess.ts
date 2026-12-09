@@ -60,3 +60,6 @@ export function applyIpn(existing, ipn, now = new Date()) {
       return null; // unknown action: change nothing
   }
 }
+
+// SDK list/filter results come back as an array or as { items } depending on SDK version.
+export function asRows(res) { return Array.isArray(res) ? res : (res && Array.isArray(res.items) ? res.items : []); }

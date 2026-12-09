@@ -2,7 +2,7 @@
 // Run: node --test tests/legends-access.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { decideAccess, applyIpn, normEmail } from '../base44/functions/checkLegendsAccess/access.js';
+import { decideAccess, applyIpn, normEmail } from '../base44/shared/legendsAccess.ts';
 
 const NOW = new Date('2026-12-09T22:00:00Z');
 const day = n => new Date(NOW.getTime() + n * 86400000).toISOString();
