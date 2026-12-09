@@ -9,7 +9,6 @@ import {
   MessageSquare, Star, Mail, Phone, Globe, Tag, TrendingUp, Activity
 } from 'lucide-react';
 import ActivityFeed from '../components/leads/ActivityFeed';
-import LegendsGate from '../components/LegendsGate';
 import ReactMarkdown from 'react-markdown';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -246,7 +245,7 @@ function SmartSearchPanel({ onResults }) {
 }
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
-function LegenDatabaseInner() {
+export default function LegenDatabase() {
   const [conversation, setConversation] = useState(null);
   const [messages, setMessages] = useState([]);
   const [inputText, setInputText] = useState('');
@@ -446,8 +445,4 @@ function LegenDatabaseInner() {
       </div>
     </div>
   );
-}
-// Prompt 57 E: members-only.
-export default function LegenDatabase() {
-  return <LegendsGate><LegenDatabaseInner /></LegendsGate>;
 }
