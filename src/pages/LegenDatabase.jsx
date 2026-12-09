@@ -447,3 +447,7 @@ function LegenDatabaseInner() {
     </div>
   );
 }
+// Prompt 57 E: members-only.
+export default function LegenDatabase() {
+  return <LegendsGate><LegenDatabaseInner /></LegendsGate>;
+}
