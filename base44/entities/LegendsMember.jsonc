@@ -1,0 +1,21 @@
+{
+  "name": "LegendsMember",
+  "type": "object",
+  "properties": {
+    "email": { "type": "string", "description": "Member email, lower case" },
+    "source": { "type": "string", "enum": ["warriorplus", "founder"], "description": "Where the membership comes from" },
+    "status": { "type": "string", "enum": ["active", "cancelled", "expired", "refunded", "chargeback", "revoked"], "default": "active" },
+    "paid_through": { "type": "string", "description": "ISO time access runs to (WarriorPlus only)" },
+    "wp_sale_id": { "type": "string" },
+    "wp_item": { "type": "string" },
+    "last_event": { "type": "string" },
+    "last_event_at": { "type": "string" }
+  },
+  "required": ["email", "source", "status"],
+  "rls": {
+    "read": { "$or": [ { "email": "{{user.email}}" }, { "user_condition": { "role": "admin" } } ] },
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}
