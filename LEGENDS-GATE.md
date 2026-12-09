@@ -2,6 +2,8 @@
 
 The Legendary Leads app stays public. The Legends database (the LegenDatabase page, the Dashboard's leads database query, and the `queryLegendaryLeads` function) opens only for a member with an ACTIVE record. Admins are always let in.
 
+Live in Base44 since 2026-12-09.
+
 ## How it decides
 - `LegendsMember` entity: one record per member email. `source` is `warriorplus` or `founder`.
 - `base44/shared/legendsAccess.ts` holds the rules:
