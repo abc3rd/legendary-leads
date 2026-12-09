@@ -11,6 +11,7 @@ import AnimatedHorse from '../components/ui/AnimatedHorse';
 import FeatureTour from '../components/onboarding/FeatureTour';
 import SetupChecklist from '../components/onboarding/SetupChecklist';
 import LeadsDBQuery from '../components/leads/LeadsDBQuery';
+import LegendsGate from '../components/LegendsGate';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { useAuthStatus } from '@/components/hooks/useAuthStatus';
@@ -265,7 +266,7 @@ export default function Dashboard() {
 
           <div className="lg:col-span-3 space-y-4 md:space-y-6">
           {/* DB Query Panel */}
-          <LeadsDBQuery />
+          <LegendsGate compact><LeadsDBQuery /></LegendsGate>
 
           {/* Chat Panel */}
           <div>
