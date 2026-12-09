@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import pg from 'npm:pg@8.11.3';
+import { decideAccess, normEmail, asRows } from '../../shared/legendsAccess.ts';
 
 const { Pool } = pg;
 
@@ -9,6 +10,14 @@ Deno.serve(async (req) => {
     const user = await base44.auth.me();
     if (!user) {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    // Prompt 57 E: the Legends database is members-only (active WarriorPlus subscription or founder record).
+    if (user.role !== 'admin') {
+      const rows = await base44.asServiceRole.entities.LegendsMember.filter({ email: normEmail(user.email) }, '-updated_date', 5);
+      if (!asRows(rows).some(r => decideAccess(r).open)) {
+        return Response.json({ error: 'Legends database is for active members', locked: true }, { status: 403 });
+      }
     }
 
     const {
