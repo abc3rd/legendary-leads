@@ -9,7 +9,7 @@ Deno.serve(async (req) => {
   const { lead_id, category } = await req.json();
   if (!lead_id) return Response.json({ error: 'lead_id required' }, { status: 400 });
 
-  // Only the caller's own lead (admins: any lead)
+  // Only a lead the caller created, matched by creator id (admins: any lead)
   const lead = await getCallerLead(base44, user, lead_id);
   if (!lead) return Response.json({ error: 'Lead not found' }, { status: 404 });
 
