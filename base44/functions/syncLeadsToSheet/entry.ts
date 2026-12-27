@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { listCallerLeads } from '../../shared/leadScope.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -16,8 +17,8 @@ Deno.serve(async (req) => {
     // Get Google Sheets access token
     const { accessToken } = await base44.asServiceRole.connectors.getConnection('googlesheets');
 
-    // Fetch all leads
-    const leads = await base44.asServiceRole.entities.Lead.list('-updated_date', 5000);
+    // Only the caller's own leads (admins: all leads)
+    const leads = await listCallerLeads(base44, user, 5000);
 
     // Build rows: header + data
     const header = [
