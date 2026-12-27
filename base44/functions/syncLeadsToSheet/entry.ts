@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
     // Get Google Sheets access token
     const { accessToken } = await base44.asServiceRole.connectors.getConnection('googlesheets');
 
-    // Only the caller's own leads (admins: all leads)
+    // Only leads the caller created, matched by creator id (admins: all leads)
     const leads = await listCallerLeads(base44, user, 5000);
 
     // Build rows: header + data
