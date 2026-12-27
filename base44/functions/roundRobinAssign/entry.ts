@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { getCallerLead } from '../../shared/leadScope.ts';
 
 Deno.serve(async (req) => {
   const base44 = createClientFromRequest(req);
@@ -8,13 +9,16 @@ Deno.serve(async (req) => {
   const { lead_id, category } = await req.json();
   if (!lead_id) return Response.json({ error: 'lead_id required' }, { status: 400 });
 
+  // Only the caller's own lead (admins: any lead)
+  const lead = await getCallerLead(base44, user, lead_id);
+  if (!lead) return Response.json({ error: 'Lead not found' }, { status: 404 });
+
   // Get all active assignees
   const assignees = await base44.asServiceRole.entities.LeadAssignment.filter({ is_active: true });
   if (!assignees.length) return Response.json({ error: 'No active assignees configured' }, { status: 404 });
 
   // Priority: category expertise match, then least workload
-  const lead = await base44.asServiceRole.entities.Lead.filter({ id: lead_id });
-  const leadCategory = category || lead[0]?.category || '';
+  const leadCategory = category || lead.category || '';
 
   // Score each assignee
   const scored = assignees.map(a => {
@@ -30,7 +34,7 @@ Deno.serve(async (req) => {
   const chosen = scored[0];
 
   // Update the lead
-  await base44.asServiceRole.entities.Lead.update(lead_id, {
+  await base44.entities.Lead.update(lead_id, {
     assigned_to: chosen.assignee_email,
     assigned_name: chosen.assignee_name,
   });
