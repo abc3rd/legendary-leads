@@ -24,15 +24,27 @@ export default function Settings() {
     }
     setDeleting(true);
     try {
-      // Delete all user's leads
-      const leads = await base44.entities.Lead.list();
-      for (const lead of leads) {
-        await base44.entities.Lead.delete(lead.id);
-      }
-      toast.success('Account data deleted. Logging out...');
+      const { data } = await base44.functions.invoke('deleteMyAccount', { confirm: 'DELETE' });
+      if (!data?.ok) throw new Error('not deleted');
+      toast.success('Account deleted. Logging out...');
       setTimeout(() => base44.auth.logout(), 1500);
-    } catch (err) {
-      toast.error('Failed to delete account. Please contact support.');
+    } catch {
+      toast.error('Your account was not fully deleted', {
+        description: (
+          <>
+            Please try again, or ask us on{' '}
+            <a
+              href="https://syncloudconnect.info/policies/omega-ui/delete-account/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline"
+            >
+              our delete-account page
+            </a>
+            .
+          </>
+        ),
+      });
       setDeleting(false);
     }
   };

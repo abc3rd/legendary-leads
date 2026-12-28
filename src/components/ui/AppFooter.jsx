@@ -33,7 +33,7 @@ const ECOSYSTEM_LINKS = [
       { label: 'About Legendary Leads', url: '#', internal: 'About', icon: FileText },
       { label: 'Contact Us', url: '#', internal: 'Contact', icon: FileText },
       { label: 'Terms & Conditions', url: 'https://syncloudconnect.com', icon: FileText },
-      { label: 'Privacy Policy', url: 'https://syncloudconnect.com', icon: Shield },
+      { label: 'Privacy Policy', url: 'https://syncloudconnect.info/policies/omega-ui/privacy/', icon: Shield },
     ],
   },
   {
