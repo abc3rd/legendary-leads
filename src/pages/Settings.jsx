@@ -12,6 +12,7 @@ export default function Settings() {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [confirmText, setConfirmText] = useState('');
+  const [deleteFailed, setDeleteFailed] = useState(false);
 
   const handleLogout = () => {
     base44.auth.logout();
@@ -23,28 +24,14 @@ export default function Settings() {
       return;
     }
     setDeleting(true);
+    setDeleteFailed(false);
     try {
       const { data } = await base44.functions.invoke('deleteMyAccount', { confirm: 'DELETE' });
       if (!data?.ok) throw new Error('not deleted');
       toast.success('Account deleted. Logging out...');
       setTimeout(() => base44.auth.logout(), 1500);
     } catch {
-      toast.error('Your account was not fully deleted', {
-        description: (
-          <>
-            Please try again, or ask us on{' '}
-            <a
-              href="https://syncloudconnect.info/policies/omega-ui/delete-account/"
-              target="_blank"
-              rel="noreferrer"
-              className="underline"
-            >
-              our delete-account page
-            </a>
-            .
-          </>
-        ),
-      });
+      setDeleteFailed(true);
       setDeleting(false);
     }
   };
@@ -158,6 +145,15 @@ export default function Settings() {
                 className="w-full rounded-lg px-3 py-2 text-sm outline-none"
                 style={{ background: '#071a2c', border: '1px solid #f66c25', color: '#fff' }}
               />
+              {deleteFailed && (
+                <p role="alert" className="text-sm" style={{ color: '#f66c25' }}>
+                  Your account was not fully deleted. Please try again, or ask us on{' '}
+                  <a href="https://syncloudconnect.info/policies/omega-ui/delete-account/" target="_blank" rel="noreferrer" className="underline">
+                    our delete-account page
+                  </a>
+                  .
+                </p>
+              )}
               <div className="flex gap-2">
                 <Button
                   onClick={() => { setShowDeleteConfirm(false); setConfirmText(''); }}
