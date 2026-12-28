@@ -100,9 +100,13 @@ export default function Settings() {
             <h2 className="font-semibold text-sm" style={{ color: '#4acbbf' }}>Privacy & Data</h2>
           </div>
           <p className="text-xs mb-4" style={{ color: '#9ea7b5' }}>
-            Your data is stored securely and never shared with third parties.
-            You can request deletion of your account and all associated data at any time.
+            Your account and leads are stored with our hosting provider. When you use the AI tools, an AI
+            service reads what you give them. You can delete your account and its data below at any time.
           </p>
+          <a href="https://syncloudconnect.info/policies/omega-ui/privacy/" target="_blank" rel="noreferrer"
+            className="text-xs underline" style={{ color: '#4acbbf' }}>
+            Privacy Policy
+          </a>
         </div>
 
         {/* Danger Zone */}
