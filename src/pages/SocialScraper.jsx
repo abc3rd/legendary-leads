@@ -63,13 +63,13 @@ export default function SocialScraper() {
       minFollowers: parseInt(minFollowers) || 1000,
       maxFollowers: parseInt(maxFollowers) || 1000000,
       count: Math.min(parseInt(count) || 10, 25),
-    });
+    }).catch((e) => ({ data: { error: e.message } }));
     const data = res.data;
     if (data.leads && Array.isArray(data.leads)) {
       setResults(data.leads);
       toast.success(`Found ${data.leads.length} profiles`);
     } else {
-      toast.error('No results found');
+      toast.error(data.error || 'No results found');
     }
     setLoading(false);
   };

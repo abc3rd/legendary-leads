@@ -171,8 +171,8 @@ export default function LeadCard({ lead, onEnriched }) {
           <div className="flex items-center gap-2">
             <button
               onClick={async () => {
-                await base44.functions.invoke('refreshLeadProfile', { lead_id: lead.id });
-                if (onEnriched) onEnriched();
+                const done = await base44.functions.invoke('refreshLeadProfile', { lead_id: lead.id }).catch(() => null);
+                if (done && onEnriched) onEnriched();
               }}
               className="p-1.5 rounded-lg transition-all"
               title="Refresh profile & grade from social data"

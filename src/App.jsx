@@ -2,7 +2,6 @@ import './App.css'
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import VisualEditAgent from '@/lib/VisualEditAgent'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
@@ -10,6 +9,7 @@ import PageNotFound from './lib/PageNotFound';
 import EmailCampaigns from './pages/EmailCampaigns';
 import ClientPortal from './pages/ClientPortal';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
+import SignIn from '@/pages/SignIn';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import { useEffect, Suspense } from 'react';
 
@@ -48,6 +48,10 @@ const AuthenticatedApp = () => {
   return (
     <Suspense fallback={<div className="fixed inset-0 flex items-center justify-center"><div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div></div>}>
     <Routes>
+      <Route path="/login" element={<SignIn />} />
+      <Route path="/register" element={<SignIn />} />
+      <Route path="/forgot-password" element={<SignIn />} />
+      <Route path="/reset-password" element={<SignIn />} />
       <Route path="/" element={
         <LayoutWrapper currentPageName={mainPageKey}>
           <MainPage />
@@ -94,7 +98,6 @@ function App() {
           <AuthenticatedApp />
         </Router>
         <Toaster />
-        <VisualEditAgent />
       </QueryClientProvider>
     </AuthProvider>
   )

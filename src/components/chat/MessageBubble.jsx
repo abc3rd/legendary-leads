@@ -160,7 +160,7 @@ export default function MessageBubble({ message }) {
         <div className={cn("flex gap-2 sm:gap-3", isUser ? "justify-end" : "justify-start")}>
             {!isUser && (
                 <img 
-                  src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/691ccbe8057765b3fc1fdb65/dd282f7ea_LL-Logo1024x1024.png" 
+                  src={`${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/app-images/legendary/dd282f7ea_LL-Logo1024x1024.png`} 
                   alt="Glytch"
                   className="h-6 w-6 sm:h-8 sm:w-8 rounded-lg object-cover mt-0.5 shadow-lg flex-shrink-0"
                 />

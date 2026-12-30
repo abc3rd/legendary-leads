@@ -121,8 +121,8 @@ Rewrite this as a natural, highly personalized, conversational version matching 
       });
       setResult({ script: response, voice: voice?.label, lead: selectedLead?.name || selectedLead?.username, timestamp: new Date().toLocaleTimeString() });
       toast.success('Voice script generated!');
-    } catch {
-      toast.error('Failed to generate script');
+    } catch (e) {
+      toast.error(e.message);
     }
     setGenerating(false);
   };

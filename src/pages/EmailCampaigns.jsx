@@ -141,6 +141,7 @@ export default function EmailCampaigns() {
 
     let sentCount = 0;
     let failedCount = 0;
+    let switchedOff = false;
 
     for (const lead of targets.slice(0, 500)) {
       const body = (campaign.body || '')
@@ -159,7 +160,8 @@ export default function EmailCampaigns() {
         subject,
         body,
         from_name: campaign.from_name || 'Legendary Leads',
-      }).catch(() => null);
+      }).catch((e) => { switchedOff = !!e.notSwitchedOn; return null; });
+      if (switchedOff) break;
 
       if (emailRes) {
         sentCount++;
@@ -177,6 +179,14 @@ export default function EmailCampaigns() {
       } else {
         failedCount++;
       }
+    }
+
+    if (switchedOff) {
+      // Nothing went out, so the campaign goes back to being a draft.
+      await base44.entities.EmailCampaign.update(campaign.id, { status: 'draft', total_recipients: 0, sent_at: null });
+      qc.invalidateQueries({ queryKey: ['email_campaigns'] });
+      setSending(null);
+      return;
     }
 
     await base44.entities.EmailCampaign.update(campaign.id, {

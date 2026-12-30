@@ -17,7 +17,7 @@ export default function ChurnRiskBadge({ lead, onUpdated }) {
   const analyze = async (e) => {
     e.stopPropagation();
     setLoading(true);
-    await base44.functions.invoke('detectChurnRisk', { lead_id: lead.id });
+    await base44.functions.invoke('detectChurnRisk', { lead_id: lead.id }).catch((err) => console.error('Churn risk:', err));
     setLoading(false);
     if (onUpdated) onUpdated();
   };

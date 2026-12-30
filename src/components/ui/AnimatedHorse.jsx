@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
-const DRAGON_IMG = "https://media.base44.com/images/public/691ccbe8057765b3fc1fdb65/c30aff37b_Gemini_Generated_Image_kupphwkupphwkupp1.png";
+const DRAGON_IMG = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/app-images/legendary/c30aff37b_Gemini_Generated_Image_kupphwkupphwkupp1.png`;
 
 export default function AnimatedHorse({ isThinking = false, className = "" }) {
   const [animationKey, setAnimationKey] = useState(0);

@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { ExternalLink, Shield, FileText, QrCode, Cloud, Zap, BookOpen, Database } from 'lucide-react';
 
-const EBOOK_IMG = 'https://media.base44.com/images/public/691ccbe8057765b3fc1fdb65/00f517447_4A7E047C-45C6-4C7E-AD9D-35AAE21425CA.png';
-const SYNCLOUD_LOGO = 'https://media.base44.com/images/public/691ccbe8057765b3fc1fdb65/adfa1dae6_3FD59A24-FD4D-4C3A-BC40-C598CFA7D699.png';
+const EBOOK_IMG = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/app-images/legendary/00f517447_4A7E047C-45C6-4C7E-AD9D-35AAE21425CA.png`;
+const SYNCLOUD_LOGO = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/app-images/legendary/adfa1dae6_3FD59A24-FD4D-4C3A-BC40-C598CFA7D699.png`;
 
 const ECOSYSTEM_LINKS = [
   {
@@ -37,7 +37,7 @@ const ECOSYSTEM_LINKS = [
     ],
   },
   {
-    category: 'Base44 Apps',
+    category: 'Our apps',
     color: '#f8d417',
     links: [
       { label: 'Legendary Leads CRM', url: '#', internal: 'Dashboard', icon: Zap },

@@ -26,11 +26,16 @@ function InviteModal({ onClose, onInvited }) {
   const handleInvite = async () => {
     if (!email.trim()) { toast.error('Email required'); return; }
     setLoading(true);
-    await base44.users.inviteUser(email.trim(), role);
-    toast.success(`Invite sent to ${email}`);
-    onInvited();
-    setLoading(false);
-    onClose();
+    try {
+      await base44.users.inviteUser(email.trim(), role);
+      toast.success(`Invite sent to ${email}`);
+      onInvited();
+      onClose();
+    } catch (e) {
+      toast.error(e.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

@@ -49,7 +49,7 @@ export default function LeadScoreBadge({ lead, onUpdated }) {
   const analyze = async (e) => {
     e.stopPropagation();
     setLoading(true);
-    await base44.functions.invoke('calculateLeadScore', { lead_id: lead.id });
+    await base44.functions.invoke('calculateLeadScore', { lead_id: lead.id }).catch((err) => console.error('Score:', err));
     setLoading(false);
     if (onUpdated) onUpdated();
   };

@@ -29,6 +29,7 @@ export default function BookMeetingButton({ lead }) {
   const generate = async () => {
     setLoading(true);
     const mt = MEETING_TYPES.find(m => m.id === meetingType);
+    try {
     const result = await base44.integrations.Core.InvokeLLM({
       prompt: `Generate a personalized meeting invitation message for the following lead:
 
@@ -57,7 +58,11 @@ Return JSON with keys: subject (string), message (string), calendar_link_placeho
       },
     });
     setGenerated(result);
-    setLoading(false);
+    } catch (e) {
+      console.error('Meeting message:', e);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const copy = (text) => {

@@ -105,8 +105,8 @@ export default function Analytics() {
   useEffect(() => {
     (async () => {
       setLoadingAccounts(true);
-      const res = await base44.functions.invoke('analyticsData', {});
-      const data = res.data;
+      const data = await base44.functions.invoke('analyticsData', {}).then((r) => r.data, (e) => ({ error: e.message }));
+      if (data.error) setError(data.error);
       if (data.accounts) {
         const properties = [];
         (data.accounts || []).forEach(acc => {
@@ -125,10 +125,9 @@ export default function Analytics() {
     if (!selectedProperty) return;
     setLoading(true);
     setError('');
-    const res = await base44.functions.invoke('analyticsData', {
+    const data = await base44.functions.invoke('analyticsData', {
       propertyId: selectedProperty, startDate, endDate: 'today', dimensions: [dimension],
-    });
-    const data = res.data;
+    }).then((r) => r.data, (e) => ({ error: e.message }));
     if (data.report) setReport(data.report);
     else setError(data.error || 'Failed to fetch report');
     setLoading(false);

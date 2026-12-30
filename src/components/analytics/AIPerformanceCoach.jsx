@@ -67,9 +67,13 @@ Please provide:
 
 Format each section with a clear header. Be specific, actionable, and concise.`;
 
-    const res = await base44.integrations.Core.InvokeLLM({ prompt });
-    setAnalysis(res);
-    setLoading(false);
+    try {
+      setAnalysis(await base44.integrations.Core.InvokeLLM({ prompt }));
+    } catch (e) {
+      setAnalysis(e.message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const sections = analysis ? analysis.split(/\n(?=\d\.|##|\*\*)/).filter(s => s.trim()) : [];
