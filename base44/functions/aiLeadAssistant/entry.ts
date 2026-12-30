@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { isTurnedOff, TURNED_OFF_MESSAGE, enrichPrompt } from '../../shared/leadAssistantRules.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -7,6 +8,11 @@ Deno.serve(async (req) => {
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const { action, criteria, lead } = await req.json();
+
+    // generate and suggest made up lead profiles; they are turned off.
+    if (isTurnedOff(action)) {
+      return Response.json({ error: TURNED_OFF_MESSAGE, leads: [] }, { status: 410 });
+    }
 
     // ── Generate brand-new lead profiles ──────────────────────────────────
     if (action === 'generate') {
@@ -94,12 +100,7 @@ Return ONLY valid JSON.`,
       if (!lead) return Response.json({ error: 'No lead provided' }, { status: 400 });
 
       const result = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are a lead enrichment specialist. Enrich this lead profile with additional information from public sources.
-Existing data: ${JSON.stringify(lead)}
-
-Fill in any missing fields (email, phone, website, bio, category, followerCount, followingCount) with realistic data.
-If a field already has a value, keep it as-is.
-Return ONLY valid JSON with the enriched fields.`,
+        prompt: enrichPrompt(lead),
         add_context_from_internet: true,
         model: 'gemini_3_flash',
         response_json_schema: {
@@ -155,7 +156,7 @@ Rules:
       return Response.json({ leads, filter_used: filter });
     }
 
-    return Response.json({ error: 'Invalid action. Use: generate, suggest, enrich, smart_search' }, { status: 400 });
+    return Response.json({ error: 'Invalid action. Use: enrich, smart_search' }, { status: 400 });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }

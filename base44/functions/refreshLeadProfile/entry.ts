@@ -15,7 +15,7 @@ Deno.serve(async (req) => {
   } catch(_) {}
   if (!lead) return Response.json({ error: 'Lead not found' }, { status: 404 });
 
-  // Use AI to simulate enriched profile data based on known lead info
+  // Use AI to grade the lead from what is already saved (it does not read the live profile)
   const profileData = await base44.integrations.Core.InvokeLLM({
     prompt: `You are a social media intelligence tool. Given the following lead profile, simulate what their latest public Instagram/social media activity might look like and provide an enriched profile update.
 
@@ -54,9 +54,7 @@ Return ONLY valid JSON with keys: updated_bio, recent_topics (array of 3 strings
     lead_score_summary: profileData.grade_reason,
     lead_score_at: new Date().toISOString(),
   };
-  if (profileData.updated_bio && !lead.bio) {
-    updates.bio = profileData.updated_bio;
-  }
+  // The AI's bio is a guess, not read from the profile, so it is not saved to the lead.
 
   await base44.entities.Lead.update(lead_id, updates);
 
