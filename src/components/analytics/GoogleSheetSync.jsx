@@ -25,7 +25,7 @@ export default function GoogleSheetSync({ leads }) {
     setSyncResult(null);
     const res = await base44.functions.invoke('syncLeadsToSheet', {
       spreadsheetId: spreadsheetId.trim(),
-    });
+    }).catch((e) => ({ data: { error: e.message } }));
     const data = res.data;
     if (data.success) {
       const now = new Date().toLocaleString();

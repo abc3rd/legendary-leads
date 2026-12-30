@@ -191,8 +191,8 @@ export default function NicheWatchPanel() {
       toast.success(`Discovered ${found} new lead${found !== 1 ? 's' : ''}!`);
       qc.invalidateQueries({ queryKey: ['niche_watches'] });
       qc.invalidateQueries({ queryKey: ['leads'] });
-    } catch {
-      toast.error('Watch run failed');
+    } catch (e) {
+      toast.error(e.message);
     }
     setRunning(r => ({ ...r, [watch.id]: false }));
   };

@@ -387,7 +387,7 @@ export default function Layout({ children, currentPageName }) {
               )}
               <Link to={createPageUrl('Dashboard')} className={`flex items-center gap-2.5 ${isChildPage ? 'hidden md:flex' : 'flex'}`}>
                 <motion.img
-                  src="https://media.base44.com/images/public/691ccbe8057765b3fc1fdb65/c30aff37b_Gemini_Generated_Image_kupphwkupphwkupp1.png"
+                  src={`${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/app-images/legendary/c30aff37b_Gemini_Generated_Image_kupphwkupphwkupp1.png`}
                   alt="Legendary Leads"
                   className="h-8 w-8 object-contain"
                   style={{ filter: 'drop-shadow(0 0 8px #ea00ea88)' }}

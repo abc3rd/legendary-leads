@@ -121,7 +121,7 @@ Return structured data for a lead profile. Use web search to find real public da
 - platform (instagram/tiktok/youtube/linkedin/twitter)
 - engagement: { avg_likes, avg_comments, rate (percentage as string like "3.2%") }
 
-If you cannot access the URL directly, generate realistic estimated data based on the URL structure and platform.`,
+Only return values you found in a public source. If you cannot find a field, leave it empty. Never guess or make up an email, phone number, website or follower count.`,
         add_context_from_internet: true,
         response_json_schema: {
           type: 'object',

@@ -84,6 +84,11 @@ function AssetCard({ asset }) {
   );
 }
 
+const findLead = (email) => {
+  const exact = email.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return base44.entities.Lead.filter({ email: { $regex: `^${exact}$` } }, '-created_date', 1);
+};
+
 export default function ClientPortal() {
   const [authed, setAuthed] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -100,8 +105,7 @@ export default function ClientPortal() {
         setUser(me);
         setAuthed(true);
         // Auto-find their lead record by email
-        const leads = await base44.entities.Lead.list('-created_date', 5000);
-        const match = leads.find(l => l.email?.toLowerCase() === me.email?.toLowerCase());
+        const [match] = await findLead(me.email);
         if (match) setLead(match);
       }
       setLoading(false);
@@ -112,8 +116,7 @@ export default function ClientPortal() {
     if (!lookupEmail.trim()) return;
     setLookupLoading(true);
     setNotFound(false);
-    const leads = await base44.entities.Lead.list('-created_date', 5000);
-    const match = leads.find(l => l.email?.toLowerCase() === lookupEmail.toLowerCase().trim());
+    const [match] = await findLead(lookupEmail);
     if (match) {
       setLead(match);
     } else {

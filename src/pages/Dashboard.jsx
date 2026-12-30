@@ -161,7 +161,7 @@ export default function Dashboard() {
             Sign In Required
           </h1>
           <p className="mb-8" style={{ color: '#9ea7b5' }}>
-            You must be signed in to start a conversation with GLYTCH.
+            Sign in to see your leads.
           </p>
           <Button
             onClick={signIn}

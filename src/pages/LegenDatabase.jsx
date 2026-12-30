@@ -258,14 +258,11 @@ function LegenDatabaseInner() {
   const { data: stats } = useQuery({
     queryKey: ['legendatabase_stats'],
     queryFn: async () => {
-      const leads = await base44.entities.Lead.list('-created_date', 1);
-      const all = await base44.entities.Lead.list('-created_date', 5000);
-      return {
-        total: all.length,
-        withEmail: all.filter(l => l.email).length,
-        converted: all.filter(l => l.status === 'converted').length,
-        gradeA: all.filter(l => l.lead_grade === 'A').length,
-      };
+      const { Lead } = base44.entities;
+      const [total, withEmail, converted, gradeA] = await Promise.all([
+        Lead.count(), Lead.count({ email: { $gt: '' } }), Lead.count({ status: 'converted' }), Lead.count({ lead_grade: 'A' }),
+      ]);
+      return { total, withEmail, converted, gradeA };
     },
     staleTime: 60000,
   });
@@ -300,7 +297,7 @@ function LegenDatabaseInner() {
       setConversation(conv);
       await base44.agents.addMessage(conv, {
         role: 'assistant',
-        content: `## 👋 Welcome to LegenDatabase\n\nI'm **GLYTCH**, your AI butler for the Legendary Leads ecosystem.\n\nI can search and filter:\n- 🎯 **Leads** — by niche, location, followers, contact info, status, grade\n- 📚 **PLR Articles & Ebooks** — by topic, category, keyword\n- 📝 **Original Content** — any human-authored content in your database\n- 📊 **Analytics** — pipeline stats, conversion insights\n\n**Try asking:**\n- *"Find fitness coaches with 10k+ followers who have email"*\n- *"Show me PLR articles about social media marketing"*\n- *"Which leads are unresponsive and high-score?"*\n- *"Find beauty influencers in Miami"*`
+        content: `## 👋 Welcome to LegenDatabase\n\nI'm **GLYTCH**, your AI butler for the Legendary Leads ecosystem.\n\nI can search and filter:\n- 🎯 **Leads** — by niche, location, followers, contact info, status, grade\n\n**Try asking:**\n- *"Find fitness coaches with 10k+ followers who have email"*\n- *"Grade A leads with a phone number"*\n- *"Find beauty influencers in Miami"*`
       });
     } catch (e) {
       console.error('Failed to init GLYTCH chat:', e);

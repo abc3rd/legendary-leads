@@ -7,7 +7,6 @@ import { ArrowLeft, Search, Download, Loader2 } from 'lucide-react';
 import PullToRefresh from '../components/ui/PullToRefresh';
 import LeadCard from '../components/leads/LeadCard';
 import LeadFilters from '../components/leads/LeadFilters';
-import AILeadAssistant from '../components/leads/AILeadAssistant';
 import LeadDiscovery from '../components/leads/LeadDiscovery';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -211,13 +210,7 @@ export default function Leads() {
           }}
         />
 
-        {/* AI Lead Assistant */}
-        <AILeadAssistant
-          onLeadsCreated={() => {
-            queryClient.invalidateQueries({ queryKey: ['leads'] });
-            markChecked('useAI');
-          }}
-        />
+        {/* AI Lead Assistant turned off: it made up lead profiles (file kept as a draft). */}
 
         {/* Filters */}
         <LeadFilters
