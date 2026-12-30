@@ -7,12 +7,12 @@ const PAGE = 1000; // the database returns at most 1,000 rows per request
 
 const fail = (message, status, extra = {}) => Object.assign(new Error(message), { status, ...extra });
 
-export function createSovereign({ prefix, appName, url, key, schema, loginPath = '/login', functions = {}, integrations = {}, agents, onNotOn, fetchImpl }) {
+export function createSovereign({ prefix, appName, url, key, schema, loginPath = '/login', functions = {}, integrations = {}, agents, tell, fetchImpl }) {
   const supabase = createClient(url, key, fetchImpl ? { global: { fetch: fetchImpl }, auth: { persistSession: false } } : undefined);
   const notOn = (what) => {
     const message = `${what} is not switched on yet in ${appName}.`;
-    onNotOn?.(message); // tells the person even where a page swallows the error
-    return fail(message, 503, { notSwitchedOn: true });
+    tell?.(message); // shown to the person even where a page swallows the error
+    return fail(message, 503, { notSwitchedOn: true, told: true });
   };
   const unwrap = ({ data, error, count }, wantCount) => {
     if (error) throw fail(error.message || 'Request failed', error.code === '42501' ? 403 : 400, { code: error.code });
@@ -255,6 +255,27 @@ export function createSovereign({ prefix, appName, url, key, schema, loginPath =
   }
   const entities = Object.fromEntries(Object.keys(schema).map((n) => [n, makeEntity(n)]));
 
+  const core = {
+    async InvokeLLM() { throw notOn('AI'); },
+    async GenerateImage() { throw notOn('Image generation'); },
+    async UploadFile() { throw notOn('File upload'); },
+    async CreateFileSignedUrl() { throw notOn('File sharing'); },
+    async ExtractDataFromUploadedFile() { throw notOn('Reading uploaded files'); },
+    async SendEmail() { throw notOn('Email sending'); },
+    async SendSMS() { throw notOn('Text messaging'); },
+    ...(typeof integrations === 'function' ? integrations({ supabase, notOn, fail, unwrap }) : integrations),
+  };
+  // Many pages swallow these errors, so the person is told here, once.
+  const spoken = (run) => async (...args) => {
+    try {
+      return await run(...args);
+    } catch (e) {
+      if (!e.told) tell?.(e.message);
+      e.told = true;
+      throw e;
+    }
+  };
+
   const base44 = {
     entities,
     auth,
@@ -270,18 +291,7 @@ export function createSovereign({ prefix, appName, url, key, schema, loginPath =
         }
       },
     },
-    integrations: {
-      Core: {
-        async InvokeLLM() { throw notOn('AI'); },
-        async GenerateImage() { throw notOn('Image generation'); },
-        async UploadFile() { throw notOn('File upload'); },
-        async CreateFileSignedUrl() { throw notOn('File sharing'); },
-        async ExtractDataFromUploadedFile() { throw notOn('Reading uploaded files'); },
-        async SendEmail() { throw notOn('Email sending'); },
-        async SendSMS() { throw notOn('Text messaging'); },
-        ...(typeof integrations === 'function' ? integrations({ supabase, notOn, fail, unwrap }) : integrations),
-      },
-    },
+    integrations: { Core: Object.fromEntries(Object.entries(core).map(([name, run]) => [name, spoken(run)])) },
     // Base44 kept page-visit and event logs; this version keeps none.
     analytics: { track() {} },
     appLogs: { async logUserInApp() { return true; } },

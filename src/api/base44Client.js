@@ -18,5 +18,5 @@ export const { base44, supabase } = createSovereign({
   functions,
   integrations: (tools) => ({ ...makeAI('legendary')(tools) }),
   agents: (tools) => makeAgents('legendary-chats', (chat) => answerChat(chat, tools)),
-  onNotOn: (message) => toast({ title: message }),
+  tell: (message) => toast({ title: message }),
 });
